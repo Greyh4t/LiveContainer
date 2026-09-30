@@ -40,9 +40,11 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:DefaultValue bool false" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 
 # download SideStore
-# Pinned clean SideStore release.
+# SideStore 28b3abf0: host extension signing-layout repair and profile diagnostics.
+# Verify bytes because the clean release URL is mutable.
 cd tmp
 wget https://github.com/Greyh4t/SideStore/releases/download/livecontainer-background-refresh-clean/SideStore.ipa
+echo "7151b2abe55182dc14a49000da87ebe20f242d3770c51a390c24f25b283f0dd3  SideStore.ipa" | shasum -a 256 -c - || exit 1
 unzip SideStore.ipa
 cd ..
 

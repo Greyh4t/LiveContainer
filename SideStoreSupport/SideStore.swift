@@ -172,7 +172,7 @@ class RefreshHandler: NSObject, RefreshServer {
                 throw NSError(domain: "SideStore", code: 1, userInfo: [NSLocalizedDescriptionKey: "Failed to start extension \(error). To use the Refresh All Apps shortcut, reinstall LiveContainer+SideStore with LiveProcess installed. If you use SideStore, choose \"Keep App Extensions (Use Main Profile)\". If you use Impactor, choose \"Only Register Main Bundle\". For other sideloaders, select keep all extensions, i.e. DO NOT Remove any extension."])
             }
             guard let ext else {
-                return
+                throw NSError(domain: "SideStore", code: 1, userInfo: [NSLocalizedDescriptionKey: "iOS did not resolve the LiveProcess extension (\(liveProcessBundle.bundleIdentifier ?? "unknown")). The refresh has not started. An expired extension provisioning profile or stale extension registration may require an IPA update."])
             }
             self.ext = ext
             self.didFinishLaunching = false
