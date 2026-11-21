@@ -40,11 +40,11 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:DefaultValue bool false" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 
 # download SideStore
-# SideStore de67dc39: preserve Anisette overrides and migrate legacy client info.
+# SideStore 5233a547: preserve completed provisioning, configuration and 2FA UI errors.
 # Verify bytes because the clean release URL is mutable.
 cd tmp
 wget https://github.com/Greyh4t/SideStore/releases/download/livecontainer-background-refresh-clean/SideStore.ipa
-echo "f3a2f636b0ba8e9f1e34ed24f81c6e568cade166accb509d88cb2bee12606b46  SideStore.ipa" | shasum -a 256 -c - || exit 1
+echo "50a988b3e5933ca6889a115306e9fc1563dac1267f6022399f4d49feff158290  SideStore.ipa" | shasum -a 256 -c - || exit 1
 unzip SideStore.ipa
 cd ..
 
