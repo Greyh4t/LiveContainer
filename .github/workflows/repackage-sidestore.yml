@@ -1,0 +1,40 @@
+name: Verify idevice upgrade with existing AppIntent host
+
+on:
+  push:
+    branches: [clean-background-refresh]
+    paths: [.github/workflows/repackage-sidestore.yml]
+  workflow_dispatch:
+    inputs:
+      host_archive_run:
+        description: Successful LiveContainer build containing archive.xcarchive.tar
+        required: true
+        default: '48143842089'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  package:
+    runs-on: macos-26-intel
+    env:
+      scheme: LiveContainer
+      archive_path: archive
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: archive.xcarchive.tar
+          run-id: ${{ inputs.host_archive_run || '48143842089' }}
+          github-token: ${{ github.token }}
+          path: host-archive
+      - name: Extract verified host archive
+        run: tar -xf host-archive/archive.xcarchive.tar
+      - name: Package and validate SideStore conversion
+        run: sh .github/build_github.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LiveContainer+SideStore.ipa
+          path: LiveContainer+SideStore.ipa
+          if-no-files-found: error

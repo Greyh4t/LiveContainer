@@ -43,11 +43,11 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 /usr/libexec/PlistBuddy -c "Add :PreferenceSpecifiers:3:DefaultValue bool false" ./Payload/LiveContainer.app/Settings.bundle/Root.plist
 
 # download SideStore
-# SideStore 87728ca3: opt-in CoreDevice fallback after Remote Pairing listener rejection.
+# SideStore 002d40e2: idevice 0.1.68 comparison, no retained service connections.
 # Verify bytes because the clean release URL is mutable.
 cd tmp
-wget https://github.com/Greyh4t/SideStore/releases/download/livecontainer-background-refresh-clean/SideStore-87728ca3.ipa -O SideStore.ipa
-echo "3d86d7e8826fa9f414de05edccd6b13714073af901e1a923a972e05c95ea6296  SideStore.ipa" | shasum -a 256 -c - || exit 1
+wget https://github.com/Greyh4t/SideStore/releases/download/livecontainer-background-refresh-clean/SideStore-002d40e2.ipa -O SideStore.ipa
+echo "5e8e3093417cd846dbc41080b97ed8698acdee29c07d95f4c53b8f4694dca07d  SideStore.ipa" | shasum -a 256 -c - || exit 1
 unzip SideStore.ipa
 cd ..
 
