@@ -46,7 +46,7 @@ mv ./tmp/SideStoreSupport.framework Payload/LiveContainer.app/Frameworks
 # SideStore 87728ca3: opt-in CoreDevice fallback after Remote Pairing listener rejection.
 # Verify bytes because the clean release URL is mutable.
 cd tmp
-wget https://github.com/Greyh4t/SideStore/releases/download/livecontainer-background-refresh-clean/SideStore.ipa
+wget https://github.com/Greyh4t/SideStore/releases/download/livecontainer-background-refresh-clean/SideStore-87728ca3.ipa -O SideStore.ipa
 echo "3d86d7e8826fa9f414de05edccd6b13714073af901e1a923a972e05c95ea6296  SideStore.ipa" | shasum -a 256 -c - || exit 1
 unzip SideStore.ipa
 cd ..

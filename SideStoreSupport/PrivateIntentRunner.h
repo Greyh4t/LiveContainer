@@ -2,13 +2,15 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-typedef void (^SideStoreRefreshCompletion)(NSError * _Nullable error);
+typedef void (^PrivateIntentCompletion)(id _Nullable result,
+                                        NSError * _Nullable error);
 
 @interface PrivateIntentRunner : NSObject
 
-+ (BOOL)runSideStoreRefreshWithProgress:(NSProgress *)progress
-                             completion:(SideStoreRefreshCompletion)completion
-    NS_SWIFT_NAME(runSideStoreRefresh(progress:completion:));
++ (nullable NSProgress *)runWithIdentifier:(NSString *)identifier
+                           mangledTypeName:(NSString *)mangledTypeName
+                                completion:(PrivateIntentCompletion)completion
+    NS_SWIFT_NAME(run(identifier:mangledTypeName:completion:));
 
 @end
 
